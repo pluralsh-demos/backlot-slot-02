@@ -10,6 +10,12 @@ spec:
   postgresql:
     parameters:
       max_connections: {{ include "poster-meteor.postgres.maxConnections" . }}
+  probes:
+    liveness:
+      isolationCheck:
+        enabled: true
+        requestTimeout: {{ dig "liveness" "isolationCheck" "requestTimeout" 1000 (.Values.postgres.probes | default dict) }}
+        connectionTimeout: {{ dig "liveness" "isolationCheck" "connectionTimeout" 1000 (.Values.postgres.probes | default dict) }}
   bootstrap:
     initdb:
       database: {{ .Values.postgres.database | quote }}

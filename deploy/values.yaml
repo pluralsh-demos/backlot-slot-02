@@ -45,6 +45,13 @@ postgres:
   owner: poster
   # CNPG postgresql.parameters values are strings.
   maxConnections: "60"
+  probes:
+    liveness:
+      isolationCheck:
+        # Milliseconds. Raised from 1000 to ride out slow /failsafe responses
+        # that caused liveness-triggered failovers.
+        connectionTimeout: 2000
+        requestTimeout: 1000
   storage:
     size: 10Gi
 
