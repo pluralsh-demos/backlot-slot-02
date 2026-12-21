@@ -47,6 +47,14 @@ postgres:
   maxConnections: "60"
   storage:
     size: 10Gi
+  # Widen the CNPG peer /failsafe isolation check from the 1s default to 2s so
+  # transient slowness does not trigger a false failover.
+  probes:
+    liveness:
+      isolationCheck:
+        enabled: true
+        requestTimeout: 2000
+        connectionTimeout: 2000
 
 ingress:
   className: nginx
