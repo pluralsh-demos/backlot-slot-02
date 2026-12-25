@@ -45,6 +45,13 @@ postgres:
   owner: poster
   # CNPG postgresql.parameters values are strings.
   maxConnections: "60"
+  # CNPG liveness isolation check (milliseconds). The 1000ms defaults failed the
+  # primary over on transient timeouts; keep the check on but tolerate slow peers.
+  probes:
+    isolationCheck:
+      enabled: true
+      connectionTimeout: 5000
+      requestTimeout: 5000
   storage:
     size: 10Gi
 
