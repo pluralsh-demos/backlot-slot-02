@@ -45,6 +45,11 @@ postgres:
   owner: poster
   # CNPG postgresql.parameters values are strings.
   maxConnections: "60"
+  # CNPG liveness isolation check (peer/API reachability), in milliseconds.
+  # The operator default of 1000 ms failed over on transient latency.
+  liveness:
+    connectionTimeoutMs: 5000
+    requestTimeoutMs: 5000
   storage:
     size: 10Gi
 
