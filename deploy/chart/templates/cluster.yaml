@@ -6,6 +6,15 @@ metadata:
     {{- include "poster-meteor.labels" . | nindent 4 }}
 spec:
   instances: {{ .Values.postgres.instances }}
+  {{- with .Values.postgres.failoverDelay }}
+  failoverDelay: {{ int . }}
+  {{- end }}
+  probes:
+    liveness:
+      isolationCheck:
+        enabled: true
+        connectionTimeout: {{ int (default 5000 .Values.postgres.liveness.connectionTimeoutMs) }}
+        requestTimeout: {{ int (default 5000 .Values.postgres.liveness.requestTimeoutMs) }}
   imageName: ghcr.io/cloudnative-pg/postgresql:16
   postgresql:
     parameters:
